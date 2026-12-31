@@ -1,0 +1,270 @@
+
+{% extends "base.html" %}
+
+{% block title %}Contact Us | Joymaster's Cleaning Company{% endblock %}
+
+{% block content %}
+
+<!-- PAGE BANNER -->
+<section class="page-banner">
+    <div class="container">
+
+        <h1>Contact Us</h1>
+
+        <p>
+            <a href="{{ url_for('index') }}">Home</a>
+            / Contact Us
+        </p>
+
+    </div>
+</section>
+
+
+<!-- CONTACT INFORMATION -->
+<section class="section-padding">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">GET IN TOUCH</span>
+
+            <h2>We'd Love to Hear From You</h2>
+
+            <p>
+                Have a question or need a cleaning quotation?
+                Reach out to our team and let's discuss your requirements.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- PHONE -->
+            <div class="col-md-6 col-lg-3">
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+
+                    <h4>Call Us</h4>
+
+                    <p>
+                        Speak directly with our team.
+                    </p>
+
+                    <a href="tel:{{ company.phone }}"
+                       class="service-link">
+                        {{ company.phone }}
+                    </a>
+
+                    <br>
+
+                    <a href="tel:{{ company.phone_alt }}"
+                       class="service-link">
+                        {{ company.phone_alt }}
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- WHATSAPP -->
+            <div class="col-md-6 col-lg-3">
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+
+                    <h4>WhatsApp</h4>
+
+                    <p>
+                        Send us an enquiry or request a quotation.
+                    </p>
+
+                    <a href="https://wa.me/{{ company.whatsapp }}"
+                       target="_blank"
+                       rel="noopener"
+                       class="service-link">
+                        Chat With Us
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOCATION -->
+            <div class="col-md-6 col-lg-3">
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        <i class="fas fa-location-dot"></i>
+                    </div>
+
+                    <h4>Our Location</h4>
+
+                    <p>
+                        Serving customers in Meru and surrounding areas.
+                    </p>
+
+                    <strong class="text-blue">
+                        {{ company.location }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOKING -->
+            <div class="col-md-6 col-lg-3">
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+
+                    <h4>Book a Service</h4>
+
+                    <p>
+                        Request a cleaning service or quotation online.
+                    </p>
+
+                    <a href="{{ url_for('booking') }}"
+                       class="service-link">
+                        Book Now
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT CTA -->
+<section class="section-padding about-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <span class="eyebrow">
+                    LET'S TALK
+                </span>
+
+                <h2 class="text-blue mb-3">
+                    Your Cleaning Needs Matter to Us.
+                </h2>
+
+                <p class="text-muted">
+                    Whether you need cleaning for your home,
+                    office, institution, vehicle or commercial premises,
+                    Joymaster's Cleaning Company is ready to discuss
+                    the best solution for your needs.
+                </p>
+
+                <p class="text-muted">
+                    Contact us today to request information,
+                    arrange a visit or receive a quotation.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3 mt-4">
+
+                    <a href="tel:{{ company.phone }}"
+                       class="btn btn-secondary-custom">
+
+                        <i class="fas fa-phone"></i>
+                        Call Now
+
+                    </a>
+
+                    <a href="https://wa.me/{{ company.whatsapp }}?text=Hello%20Joymaster's.%20I%20would%20like%20to%20enquire%20about%20your%20services."
+                       target="_blank"
+                       rel="noopener"
+                       class="btn btn-primary-custom">
+
+                        <i class="fab fa-whatsapp"></i>
+                        WhatsApp Us
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <div class="booking-card text-center">
+
+                    <div class="service-icon mx-auto"
+                         style="width:70px;height:70px;font-size:30px;">
+
+                        <i class="fas fa-sparkles"></i>
+
+                    </div>
+
+                    <h3 class="text-blue mb-3">
+                        Joymaster's Cleaning Company
+                    </h3>
+
+                    <p class="text-muted">
+                        A Clean Space. A Better Place.
+                    </p>
+
+                    <hr>
+
+                    <p>
+                        <i class="fas fa-location-dot text-pink me-2"></i>
+                        Meru, Kenya
+                    </p>
+
+                    <p>
+                        <i class="fas fa-phone text-pink me-2"></i>
+                        {{ company.phone }}
+                    </p>
+
+                    <p>
+                        <i class="fas fa-phone text-pink me-2"></i>
+                        {{ company.phone_alt }}
+                    </p>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Meru%2C+Kenya"
+                       target="_blank"
+                       rel="noopener"
+                       class="btn btn-secondary-custom mt-3">
+
+                        <i class="fas fa-map-marked-alt"></i>
+                        Find Us in Meru
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
