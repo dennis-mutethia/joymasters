@@ -1,0 +1,457 @@
+
+{% extends "base.html" %}
+
+{% block title %}Joymaster's Cleaning Company | Professional Cleaning in Meru{% endblock %}
+
+{% block meta_description %}
+Professional residential, commercial and institutional cleaning services in Meru, Kenya. Book Joymaster's Cleaning Company today.
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+                        <i class="fas fa-sparkles"></i>
+                        Professional Cleaning Services in Meru
+                    </div>
+
+                    <h1>
+                        A Cleaner Space.
+                        <span>A Better Place.</span>
+                    </h1>
+
+                    <p>
+                        Welcome to Joymaster's Cleaning Company.
+                        We provide reliable, affordable and professional
+                        cleaning solutions for homes, businesses and institutions.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="{{ url_for('booking') }}"
+                           class="btn btn-primary-custom">
+                            <i class="fas fa-calendar-check"></i>
+                            Book a Service
+                        </a>
+
+                        <a href="https://wa.me/{{ company.whatsapp }}?text=Hello%20Joymaster's.%20I%20would%20like%20to%20enquire%20about%20your%20cleaning%20services."
+                           target="_blank"
+                           rel="noopener"
+                           class="btn btn-secondary-custom">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp Us
+                        </a>
+
+                    </div>
+
+                    <div class="mt-4 d-flex flex-wrap gap-4">
+                        <div>
+                            <i class="fas fa-check-circle text-pink"></i>
+                            <small class="fw-bold">Reliable Service</small>
+                        </div>
+
+                        <div>
+                            <i class="fas fa-check-circle text-pink"></i>
+                            <small class="fw-bold">Affordable Rates</small>
+                        </div>
+
+                        <div>
+                            <i class="fas fa-check-circle text-pink"></i>
+                            <small class="fw-bold">Professional Team</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="hero-image-wrap">
+
+                    <div class="hero-image-decoration"></div>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1000&auto=format&fit=crop&q=85"
+                        alt="Professional cleaning service"
+                        class="hero-image"
+                    >
+
+                    <div class="hero-floating-card">
+                        <strong>
+                            <i class="fas fa-shield-alt text-pink"></i>
+                            Quality You Can Trust
+                        </strong>
+                        <small>A clean environment starts here.</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- TRUST STRIP -->
+<section class="trust-strip">
+    <div class="container">
+
+        <div class="row gy-3">
+
+            <div class="col-6 col-lg-3">
+                <div class="trust-item">
+                    <i class="fas fa-user-shield"></i>
+                    <div>
+                        <strong>Experienced Staff</strong>
+                        <small>Professional team</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="trust-item">
+                    <i class="fas fa-leaf"></i>
+                    <div>
+                        <strong>Eco-Friendly</strong>
+                        <small>Responsible cleaning</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="trust-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Timely Service</strong>
+                        <small>Convenient scheduling</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3">
+                <div class="trust-item">
+                    <i class="fas fa-award"></i>
+                    <div>
+                        <strong>Quality Focused</strong>
+                        <small>Customer satisfaction</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SERVICES SECTION -->
+<section class="section-padding" id="services">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">WHAT WE DO</span>
+
+            <h2>Our Cleaning Services</h2>
+
+            <p>
+                Comprehensive cleaning solutions designed to keep
+                your home, workplace and surroundings clean and healthy.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            {% for service in services %}
+
+            <div class="col-md-6 col-lg-4">
+
+                <div class="service-card">
+
+                    <div class="service-card-body">
+
+                        <div class="service-icon">
+                            <i class="fas {{ service.icon }}"></i>
+                        </div>
+
+                        <h4>{{ service.name }}</h4>
+
+                        <p>{{ service.description }}</p>
+
+                        <a href="{{ url_for('booking') }}"
+                           class="service-link">
+                            Request Service
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="text-center mt-5">
+
+            <a href="{{ url_for('services') }}"
+               class="btn btn-secondary-custom">
+                Explore All Our Services
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="section-padding about-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <img
+                    src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1000&auto=format&fit=crop&q=85"
+                    alt="Clean and beautifully maintained interior"
+                    class="about-image"
+                >
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <div class="about-content">
+
+                    <span class="eyebrow text-pink">
+                        ABOUT JOYMASTER'S
+                    </span>
+
+                    <h2>
+                        Your Trusted Cleaning Partner
+                    </h2>
+
+                    <p>
+                        Joymaster's Cleaning Company is based in Meru, Kenya.
+                        We are committed to providing professional,
+                        reliable and affordable cleaning solutions
+                        for residential, commercial and institutional clients.
+                    </p>
+
+                    <p>
+                        Our goal is to create cleaner, healthier and
+                        more comfortable environments through dedicated
+                        service and attention to detail.
+                    </p>
+
+
+                    <div class="about-feature">
+
+                        <i class="fas fa-check-circle"></i>
+
+                        <div>
+                            <strong>Professional Approach</strong>
+                            <small>Attention to detail in every assignment.</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-feature">
+
+                        <i class="fas fa-check-circle"></i>
+
+                        <div>
+                            <strong>Customer Focused</strong>
+                            <small>We value your time and satisfaction.</small>
+                        </div>
+
+                    </div>
+
+
+                    <div class="about-feature">
+
+                        <i class="fas fa-check-circle"></i>
+
+                        <div>
+                            <strong>Affordable Solutions</strong>
+                            <small>Cleaning solutions that suit your needs.</small>
+                        </div>
+
+                    </div>
+
+
+                    <a href="{{ url_for('about') }}"
+                       class="btn btn-primary-custom mt-3">
+                        Learn More About Us
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+<section class="section-padding why-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">THE JOYMASTER'S DIFFERENCE</span>
+
+            <h2>Why Choose Us?</h2>
+
+            <p>
+                We believe every space deserves professional care.
+                Here's what makes our approach different.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="why-card">
+
+                    <i class="fas fa-user-check"></i>
+
+                    <h4>Professional Team</h4>
+
+                    <p>
+                        Dedicated cleaning personnel committed
+                        to delivering quality service.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="why-card">
+
+                    <i class="fas fa-wallet"></i>
+
+                    <h4>Affordable Services</h4>
+
+                    <p>
+                        Practical cleaning solutions with
+                        competitive and reasonable pricing.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="why-card">
+
+                    <i class="fas fa-calendar-check"></i>
+
+                    <h4>Flexible Scheduling</h4>
+
+                    <p>
+                        Arrange cleaning services to suit
+                        your availability and requirements.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="why-card">
+
+                    <i class="fas fa-heart"></i>
+
+                    <h4>Customer Satisfaction</h4>
+
+                    <p>
+                        We pay attention to your needs
+                        and take pride in our work.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="cta-section">
+
+    <div class="container">
+
+        <div class="row align-items-center gy-4">
+
+            <div class="col-lg-8">
+
+                <h2>Ready for a Cleaner Space?</h2>
+
+                <p>
+                    Let Joymaster's Cleaning Company take care
+                    of your cleaning needs. Contact us today!
+                </p>
+
+            </div>
+
+
+            <div class="col-lg-4 text-lg-end">
+
+                <a href="{{ url_for('booking') }}"
+                   class="btn btn-primary-custom">
+
+                    <i class="fas fa-calendar-check"></i>
+                    Book Your Service
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
