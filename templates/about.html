@@ -1,0 +1,279 @@
+
+{% extends "base.html" %}
+
+{% block title %}About Us | Joymaster's Cleaning Company{% endblock %}
+
+{% block content %}
+
+<!-- PAGE BANNER -->
+<section class="page-banner">
+    <div class="container">
+        <h1>About Joymaster's</h1>
+        <p>
+            <a href="{{ url_for('index') }}">Home</a>
+            / About Us
+        </p>
+    </div>
+</section>
+
+
+<!-- COMPANY INTRODUCTION -->
+<section class="section-padding">
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <img
+                    src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1000&auto=format&fit=crop&q=85"
+                    alt="Professional cleaning team at work"
+                    class="about-image"
+                >
+
+            </div>
+
+            <div class="col-lg-6 about-content">
+
+                <span class="eyebrow text-pink">
+                    WHO WE ARE
+                </span>
+
+                <h2>A Clean Space. A Better Place.</h2>
+
+                <p>
+                    Joymaster's Cleaning Company is a cleaning service
+                    provider based in Meru, Kenya, offering solutions
+                    for residential, commercial and institutional spaces.
+                </p>
+
+                <p>
+                    We understand that a clean environment contributes
+                    to comfort, wellbeing and productivity. Our focus
+                    is to provide reliable, affordable and professional
+                    cleaning services that respond to the needs of
+                    our customers.
+                </p>
+
+                <p>
+                    From routine household cleaning to specialized
+                    cleaning assignments, we aim to deliver a service
+                    experience built around care, professionalism
+                    and attention to detail.
+                </p>
+
+                <a href="{{ url_for('services') }}"
+                   class="btn btn-primary-custom mt-2">
+                    Explore Our Services
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- MISSION AND VISION -->
+<section class="section-padding about-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">OUR PURPOSE</span>
+
+            <h2>What Drives Us</h2>
+
+            <p>
+                Our commitment is to make cleanliness accessible
+                through dependable professional services.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <div class="why-card">
+
+                    <div class="service-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+
+                    <h4>Our Mission</h4>
+
+                    <p>
+                        To provide reliable, affordable and professional
+                        cleaning solutions that create clean, healthy
+                        and comfortable environments for our customers.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <div class="why-card">
+
+                    <div class="service-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+
+                    <h4>Our Vision</h4>
+
+                    <p>
+                        To become a trusted cleaning services provider
+                        recognized for professionalism, quality service
+                        and customer satisfaction.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CORE VALUES -->
+<section class="section-padding">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">WHAT WE BELIEVE IN</span>
+
+            <h2>Our Core Values</h2>
+
+            <p>
+                The principles that guide how we serve our customers.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="why-card text-center">
+
+                    <i class="fas fa-handshake"></i>
+
+                    <h4>Reliability</h4>
+
+                    <p>
+                        Being dependable and respecting
+                        our customers' expectations.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="why-card text-center">
+
+                    <i class="fas fa-medal"></i>
+
+                    <h4>Professionalism</h4>
+
+                    <p>
+                        Approaching every assignment
+                        with care and responsibility.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="why-card text-center">
+
+                    <i class="fas fa-heart"></i>
+
+                    <h4>Customer Care</h4>
+
+                    <p>
+                        Listening to our customers
+                        and prioritizing their needs.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="why-card text-center">
+
+                    <i class="fas fa-leaf"></i>
+
+                    <h4>Responsibility</h4>
+
+                    <p>
+                        Promoting clean environments
+                        and responsible cleaning practices.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="cta-section">
+
+    <div class="container">
+
+        <div class="row align-items-center gy-4">
+
+            <div class="col-lg-8">
+
+                <h2>Let's Make Your Space Better.</h2>
+
+                <p>
+                    Talk to our team about your cleaning requirements.
+                </p>
+
+            </div>
+
+            <div class="col-lg-4 text-lg-end">
+
+                <a href="{{ url_for('booking') }}"
+                   class="btn btn-primary-custom">
+                    Book a Service
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
