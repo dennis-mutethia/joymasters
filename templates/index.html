@@ -1,10 +1,10 @@
 
 {% extends "base.html" %}
 
-{% block title %}Joymaster's Cleaning Company | Professional Cleaning in Meru{% endblock %}
+{% block title %}Joymaster's Cleaning Company | Professional Cleaning, Fumigation & Moving Services in Meru{% endblock %}
 
 {% block meta_description %}
-Professional residential, commercial and institutional cleaning services in Meru, Kenya. Book Joymaster's Cleaning Company today.
+Joymaster's Cleaning Company offers professional home and office cleaning, carpet and upholstery cleaning, laundry, fumigation, pest control and relocation services in Meru, Kenya. Contact us for a quotation.
 {% endblock %}
 
 {% block content %}
@@ -19,7 +19,7 @@ Professional residential, commercial and institutional cleaning services in Meru
 
                     <div class="hero-badge">
                         <i class="fas fa-sparkles"></i>
-                        Professional Cleaning Services in Meru
+                        Professional Cleaning & Support Services in Meru
                     </div>
 
                     <h1>
@@ -29,8 +29,10 @@ Professional residential, commercial and institutional cleaning services in Meru
 
                     <p>
                         Welcome to Joymaster's Cleaning Company.
-                        We provide reliable, affordable and professional
-                        cleaning solutions for homes, businesses and institutions.
+                        From residential and commercial cleaning to
+                        laundry, upholstery care, fumigation and moving
+                        services, we help create cleaner and more
+                        comfortable spaces.
                     </p>
 
                     <div class="hero-buttons">
@@ -38,10 +40,10 @@ Professional residential, commercial and institutional cleaning services in Meru
                         <a href="{{ url_for('booking') }}"
                            class="btn btn-primary-custom">
                             <i class="fas fa-calendar-check"></i>
-                            Book a Service
+                            Request a Quotation
                         </a>
 
-                        <a href="https://wa.me/{{ company.whatsapp }}?text=Hello%20Joymaster's.%20I%20would%20like%20to%20enquire%20about%20your%20cleaning%20services."
+                        <a href="https://wa.me/{{ company.whatsapp }}?text=Hello%20Joymaster's.%20I%20would%20like%20to%20enquire%20about%20your%20services."
                            target="_blank"
                            rel="noopener"
                            class="btn btn-secondary-custom">
@@ -79,7 +81,7 @@ Professional residential, commercial and institutional cleaning services in Meru
 
                     <img
                         src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1000&auto=format&fit=crop&q=85"
-                        alt="Professional cleaning service"
+                        alt="Professional cleaners providing cleaning services"
                         class="hero-image"
                     >
 
@@ -120,8 +122,8 @@ Professional residential, commercial and institutional cleaning services in Meru
                 <div class="trust-item">
                     <i class="fas fa-leaf"></i>
                     <div>
-                        <strong>Eco-Friendly</strong>
-                        <small>Responsible cleaning</small>
+                        <strong>Responsible Care</strong>
+                        <small>Thoughtful service</small>
                     </div>
                 </div>
             </div>
@@ -152,8 +154,87 @@ Professional residential, commercial and institutional cleaning services in Meru
 </section>
 
 
-<!-- SERVICES SECTION -->
-<section class="section-padding" id="services">
+<!-- SERVICE SEARCH -->
+<section class="section-padding" id="find-service">
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">FIND WHAT YOU NEED</span>
+
+            <h2>How Can We Help You?</h2>
+
+            <p>
+                Search for a service and discover how Joymaster's
+                Cleaning Company can help.
+            </p>
+
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <form action="{{ url_for('search') }}" method="GET">
+
+                    <div class="input-group input-group-lg shadow-sm">
+
+                        <input
+                            type="search"
+                            name="q"
+                            class="form-control"
+                            placeholder="Try carpet cleaning, fumigation, laundry..."
+                            aria-label="Search for a service"
+                            required
+                        >
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary-custom">
+                            <i class="fas fa-search"></i>
+                            Search
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <div class="text-center mt-3">
+
+                    <small class="text-muted">
+                        Popular searches:
+                    </small>
+
+                    <a href="{{ url_for('search', q='house cleaning') }}"
+                       class="mx-1">
+                        House Cleaning
+                    </a>
+
+                    <a href="{{ url_for('search', q='carpet cleaning') }}"
+                       class="mx-1">
+                        Carpet Cleaning
+                    </a>
+
+                    <a href="{{ url_for('search', q='fumigation') }}"
+                       class="mx-1">
+                        Fumigation
+                    </a>
+
+                    <a href="{{ url_for('search', q='moving') }}"
+                       class="mx-1">
+                        Moving
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CORE SERVICE CATEGORIES -->
+<section class="section-padding about-section" id="services">
 
     <div class="container">
 
@@ -161,15 +242,192 @@ Professional residential, commercial and institutional cleaning services in Meru
 
             <span class="eyebrow">WHAT WE DO</span>
 
-            <h2>Our Cleaning Services</h2>
+            <h2>Explore Our Services</h2>
 
             <p>
-                Comprehensive cleaning solutions designed to keep
-                your home, workplace and surroundings clean and healthy.
+                A range of professional services for homes,
+                offices, institutions and businesses.
             </p>
 
         </div>
 
+        <div class="row g-4">
+
+            <!-- CLEANING -->
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card h-100">
+                    <div class="service-card-body">
+
+                        <div class="service-icon">
+                            <i class="fas fa-broom"></i>
+                        </div>
+
+                        <h4>Residential & Commercial Cleaning</h4>
+
+                        <p>
+                            General and deep cleaning for houses,
+                            apartments, offices, institutions and
+                            commercial spaces. We also handle
+                            post-construction and move-in/move-out cleaning.
+                        </p>
+
+                        <a href="{{ url_for('search', q='general cleaning') }}"
+                           class="service-link">
+                            Explore Cleaning Services
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- UPHOLSTERY -->
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card h-100">
+                    <div class="service-card-body">
+
+                        <div class="service-icon">
+                            <i class="fas fa-couch"></i>
+                        </div>
+
+                        <h4>Upholstery, Carpet & Auto Detailing</h4>
+
+                        <p>
+                            Deep cleaning for sofas, carpets, mattresses,
+                            beds and mats, alongside car interior
+                            vacuuming, seat shampooing and sanitization.
+                        </p>
+
+                        <a href="{{ url_for('search', q='carpet upholstery') }}"
+                           class="service-link">
+                            Explore Upholstery Services
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- LAUNDRY -->
+            <div class="col-md-6 col-lg-4">
+                <div class="service-card h-100">
+                    <div class="service-card-body">
+
+                        <div class="service-icon">
+                            <i class="fas fa-shirt"></i>
+                        </div>
+
+                        <h4>Laundry & Garment Care</h4>
+
+                        <p>
+                            Laundry and dry cleaning for clothes,
+                            duvets, bedding and curtains, plus
+                            professional ironing and steaming.
+                        </p>
+
+                        <a href="{{ url_for('search', q='laundry dry cleaning') }}"
+                           class="service-link">
+                            Explore Laundry Services
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- FUMIGATION -->
+            <div class="col-md-6 col-lg-6">
+                <div class="service-card h-100">
+                    <div class="service-card-body">
+
+                        <div class="service-icon">
+                            <i class="fas fa-bug"></i>
+                        </div>
+
+                        <h4>Fumigation & Pest Control</h4>
+
+                        <p>
+                            Pest control solutions targeting bedbugs,
+                            cockroaches, termites, rodents and other
+                            common household and commercial pests.
+                        </p>
+
+                        <a href="{{ url_for('search', q='fumigation pest control') }}"
+                           class="service-link">
+                            Explore Pest Control Services
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- MOVING -->
+            <div class="col-md-6 col-lg-6">
+                <div class="service-card h-100">
+                    <div class="service-card-body">
+
+                        <div class="service-icon">
+                            <i class="fas fa-truck-moving"></i>
+                        </div>
+
+                        <h4>Relocation & Moving Services</h4>
+
+                        <p>
+                            Residential and office relocation support,
+                            including packing, loading, transportation,
+                            unloading and arranging items at your new space.
+                        </p>
+
+                        <a href="{{ url_for('search', q='moving relocation') }}"
+                           class="service-link">
+                            Explore Moving Services
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="text-center mt-5">
+
+            <a href="{{ url_for('services') }}"
+               class="btn btn-secondary-custom">
+                View All Services
+                <i class="fas fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INDIVIDUAL SERVICES -->
+<section class="section-padding">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">POPULAR SERVICES</span>
+
+            <h2>Find the Right Service</h2>
+
+            <p>
+                Explore some of our individual services and
+                request assistance for your specific needs.
+            </p>
+
+        </div>
 
         <div class="row g-4">
 
@@ -177,7 +435,7 @@ Professional residential, commercial and institutional cleaning services in Meru
 
             <div class="col-md-6 col-lg-4">
 
-                <div class="service-card">
+                <div class="service-card h-100">
 
                     <div class="service-card-body">
 
@@ -185,13 +443,17 @@ Professional residential, commercial and institutional cleaning services in Meru
                             <i class="fas {{ service.icon }}"></i>
                         </div>
 
-                        <h4>{{ service.name }}</h4>
+                        <small class="text-muted">
+                            {{ service.category }}
+                        </small>
+
+                        <h4 class="mt-2">{{ service.name }}</h4>
 
                         <p>{{ service.description }}</p>
 
-                        <a href="{{ url_for('booking') }}"
+                        <a href="{{ url_for('service_detail', slug=service.slug) }}"
                            class="service-link">
-                            Request Service
+                            View Service Details
                             <i class="fas fa-arrow-right"></i>
                         </a>
 
@@ -202,17 +464,6 @@ Professional residential, commercial and institutional cleaning services in Meru
             </div>
 
             {% endfor %}
-
-        </div>
-
-
-        <div class="text-center mt-5">
-
-            <a href="{{ url_for('services') }}"
-               class="btn btn-secondary-custom">
-                Explore All Our Services
-                <i class="fas fa-arrow-right"></i>
-            </a>
 
         </div>
 
@@ -248,14 +499,15 @@ Professional residential, commercial and institutional cleaning services in Meru
                     </span>
 
                     <h2>
-                        Your Trusted Cleaning Partner
+                        Your Trusted Cleaning & Relocation Partner
                     </h2>
 
                     <p>
-                        Joymaster's Cleaning Company is based in Meru, Kenya.
-                        We are committed to providing professional,
-                        reliable and affordable cleaning solutions
-                        for residential, commercial and institutional clients.
+                        Joymaster's Cleaning Company is based in
+                        Meru, Kenya. We provide professional cleaning,
+                        laundry, upholstery care, pest control and
+                        relocation services for residential,
+                        commercial and institutional clients.
                     </p>
 
                     <p>
@@ -294,8 +546,8 @@ Professional residential, commercial and institutional cleaning services in Meru
                         <i class="fas fa-check-circle"></i>
 
                         <div>
-                            <strong>Affordable Solutions</strong>
-                            <small>Cleaning solutions that suit your needs.</small>
+                            <strong>Solutions for Different Needs</strong>
+                            <small>Services for homes, offices and businesses.</small>
                         </div>
 
                     </div>
@@ -348,7 +600,7 @@ Professional residential, commercial and institutional cleaning services in Meru
                     <h4>Professional Team</h4>
 
                     <p>
-                        Dedicated cleaning personnel committed
+                        Dedicated personnel committed
                         to delivering quality service.
                     </p>
 
@@ -366,7 +618,7 @@ Professional residential, commercial and institutional cleaning services in Meru
                     <h4>Affordable Services</h4>
 
                     <p>
-                        Practical cleaning solutions with
+                        Practical solutions with
                         competitive and reasonable pricing.
                     </p>
 
@@ -384,7 +636,7 @@ Professional residential, commercial and institutional cleaning services in Meru
                     <h4>Flexible Scheduling</h4>
 
                     <p>
-                        Arrange cleaning services to suit
+                        Arrange services to suit
                         your availability and requirements.
                     </p>
 
@@ -429,8 +681,9 @@ Professional residential, commercial and institutional cleaning services in Meru
                 <h2>Ready for a Cleaner Space?</h2>
 
                 <p>
-                    Let Joymaster's Cleaning Company take care
-                    of your cleaning needs. Contact us today!
+                    Tell us what you need. Whether it is cleaning,
+                    laundry, pest control or relocation, Joymaster's
+                    Cleaning Company is ready to hear from you.
                 </p>
 
             </div>
@@ -442,7 +695,7 @@ Professional residential, commercial and institutional cleaning services in Meru
                    class="btn btn-primary-custom">
 
                     <i class="fas fa-calendar-check"></i>
-                    Book Your Service
+                    Request a Quotation
 
                 </a>
 
