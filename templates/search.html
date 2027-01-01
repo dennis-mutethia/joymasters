@@ -1,0 +1,204 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    {{ page_title }}
+{% endblock %}
+
+{% block meta_description %}
+    {{ meta_description }}
+{% endblock %}
+
+{% block content %}
+
+<section class="py-5" style="background:#f8f9fc;">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <span class="badge rounded-pill px-3 py-2 mb-3"
+                  style="background:#fce8f0;color:#c2185b;">
+                SERVICE DISCOVERY
+            </span>
+
+            <h1 class="display-5 fw-bold"
+                style="color:#172554;">
+                Find the Service You Need
+            </h1>
+
+            <p class="lead text-secondary">
+                Search Joymaster's professional cleaning and related services.
+            </p>
+
+        </div>
+
+
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8">
+
+                <form action="{{ url_for('search') }}"
+                      method="GET"
+                      class="card border-0 shadow-sm rounded-4 p-3 mb-4">
+
+                    <div class="input-group input-group-lg">
+
+                        <input
+                            type="search"
+                            name="q"
+                            class="form-control border-0"
+                            placeholder="e.g. carpet cleaning, fumigation, laundry..."
+                            value="{{ query }}"
+                            required
+                        >
+
+                        <button type="submit"
+                                class="btn btn-primary-custom">
+                            <i class="fas fa-search me-2"></i>
+                            Search
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                {% if query %}
+
+                    <h5 class="fw-bold mb-4">
+                        Search results for "{{ query }}"
+                    </h5>
+
+                    {% if results %}
+
+                        <p class="text-secondary mb-4">
+                            {{ results|length }} matching service(s) found.
+                        </p>
+
+                        <div class="row g-4">
+
+                            {% for service in results %}
+
+                            <div class="col-md-6">
+
+                                <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+
+                                    <div class="mb-3"
+                                         style="font-size:30px;color:#c2185b;">
+                                        <i class="fas {{ service.icon }}"></i>
+                                    </div>
+
+                                    <small class="text-secondary mb-2">
+                                        {{ service.category }}
+                                    </small>
+
+                                    <h5 class="fw-bold">
+                                        {{ service.name }}
+                                    </h5>
+
+                                    <p class="text-secondary">
+                                        {{ service.description }}
+                                    </p>
+
+                                    <a href="{{ url_for('service_detail', slug=service.slug) }}"
+                                       class="text-decoration-none fw-semibold mt-auto"
+                                       style="color:#c2185b;">
+                                        View Service
+                                        <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="text-center py-5">
+
+                            <i class="fas fa-search fa-3x mb-3 text-secondary"></i>
+
+                            <h4 class="fw-bold">
+                                No matching services found
+                            </h4>
+
+                            <p class="text-secondary">
+                                Try a different search term or browse all our services.
+                            </p>
+
+                            <a href="{{ url_for('services') }}"
+                               class="btn btn-primary-custom mt-3">
+                                Browse All Services
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <div class="text-center py-4">
+
+                        <h5 class="fw-bold mb-3">
+                            Popular Services
+                        </h5>
+
+                        <div class="d-flex flex-wrap justify-content-center gap-2">
+
+                            {% for term in [
+                                'Deep Cleaning',
+                                'Carpet Cleaning',
+                                'Fumigation',
+                                'Laundry',
+                                'Office Cleaning',
+                                'Moving Services'
+                            ] %}
+
+                            <a href="{{ url_for('search', q=term) }}"
+                               class="btn btn-outline-secondary rounded-pill">
+                                {{ term }}
+                            </a>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="py-5 text-center">
+
+    <div class="container">
+
+        <h3 class="fw-bold" style="color:#172554;">
+            Can't Find What You're Looking For?
+        </h3>
+
+        <p class="text-secondary">
+            Contact our team and tell us what you need.
+        </p>
+
+        <a href="{{ url_for('contact') }}"
+           class="btn btn-primary-custom">
+            Contact Joymaster's
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
