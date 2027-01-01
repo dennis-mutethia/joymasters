@@ -11,6 +11,14 @@
 
     <meta name="theme-color" content="#07377f">
 
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Joymaster's Cleaning Company">
+    <meta property="og:title" content="{% block og_title %}Joymaster's Cleaning Company | Meru{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Professional cleaning, laundry, fumigation and relocation services in Meru, Kenya.{% endblock %}">
+    <meta property="og:url" content="{{ request.url }}">
+
+    <link rel="canonical" href="{{ request.base_url }}">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -29,9 +37,11 @@
 
 <!-- Navigation -->
 <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top main-navbar">
+
     <div class="container">
 
         <a class="navbar-brand brand-logo" href="{{ url_for('index') }}">
+
             <span class="brand-icon">
                 <i class="fas fa-sparkles"></i>
             </span>
@@ -40,77 +50,126 @@
                 <strong>JOYMASTER'S</strong>
                 <small>CLEANING COMPANY</small>
             </span>
+
         </a>
 
-        <button class="navbar-toggler" type="button"
+
+        <button class="navbar-toggler"
+                type="button"
                 data-bs-toggle="collapse"
                 data-bs-target="#mainNavbar"
                 aria-controls="mainNavbar"
                 aria-expanded="false"
                 aria-label="Toggle navigation">
+
             <span class="navbar-toggler-icon"></span>
+
         </button>
+
 
         <div class="collapse navbar-collapse" id="mainNavbar">
 
             <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+                    <a class="nav-link" href="{{ url_for('index') }}">
+                        Home
+                    </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url_for('about') }}">About Us</a>
+                    <a class="nav-link" href="{{ url_for('about') }}">
+                        About Us
+                    </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url_for('services') }}">Services</a>
+                    <a class="nav-link" href="{{ url_for('services') }}">
+                        Services
+                    </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url_for('gallery') }}">Gallery</a>
+                    <a class="nav-link" href="{{ url_for('search') }}">
+                        <i class="fas fa-search me-1"></i>
+                        Find a Service
+                    </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
+                    <a class="nav-link" href="{{ url_for('gallery') }}">
+                        Gallery
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('contact') }}">
+                        Contact
+                    </a>
                 </li>
 
             </ul>
 
-            <div class="nav-actions">
+
+            <div class="nav-actions d-flex flex-wrap align-items-center gap-3">
+
                 <a href="tel:{{ company.phone }}" class="nav-phone">
+
                     <i class="fas fa-phone"></i>
+
                     {{ company.phone }}
+
                 </a>
 
-                <a href="{{ url_for('booking') }}" class="btn btn-primary-custom">
-                    Book a Service
+                <a href="{{ url_for('booking') }}"
+                   class="btn btn-primary-custom">
+
+                    <i class="fas fa-calendar-check me-1"></i>
+                    Request a Quote
+
                 </a>
+
             </div>
 
         </div>
+
     </div>
+
 </nav>
 
 
 <!-- Flash Messages -->
 <div class="container flash-container">
+
     {% with messages = get_flashed_messages(with_categories=true) %}
+
         {% for category, message in messages %}
-            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+
+            <div class="alert alert-{{ category }} alert-dismissible fade show"
+                 role="alert">
+
                 {{ message }}
-                <button type="button" class="btn-close"
+
+                <button type="button"
+                        class="btn-close"
                         data-bs-dismiss="alert"
-                        aria-label="Close"></button>
+                        aria-label="Close">
+                </button>
+
             </div>
+
         {% endfor %}
+
     {% endwith %}
+
 </div>
 
 
 <!-- Page Content -->
 <main>
+
     {% block content %}{% endblock %}
+
 </main>
 
 
@@ -121,60 +180,132 @@
 
         <div class="row gy-4">
 
+
+            <!-- Company Information -->
             <div class="col-lg-4">
 
                 <a href="{{ url_for('index') }}" class="footer-brand">
+
                     <i class="fas fa-sparkles"></i>
+
                     JOYMASTER'S
+
                 </a>
 
                 <p class="footer-description">
+
                     A Clean Space. A Better Place.
+
                     Professional cleaning solutions for homes,
                     businesses and institutions.
+
                 </p>
 
                 <div class="footer-social">
+
                     <a href="https://wa.me/{{ company.whatsapp }}"
-                       target="_blank" rel="noopener"
+                       target="_blank"
+                       rel="noopener"
                        aria-label="WhatsApp">
+
                         <i class="fab fa-whatsapp"></i>
+
                     </a>
+
                 </div>
 
             </div>
 
 
+            <!-- Quick Links -->
             <div class="col-lg-2 col-md-4">
 
                 <h5>Quick Links</h5>
 
                 <ul class="footer-links">
-                    <li><a href="{{ url_for('index') }}">Home</a></li>
-                    <li><a href="{{ url_for('about') }}">About Us</a></li>
-                    <li><a href="{{ url_for('services') }}">Our Services</a></li>
-                    <li><a href="{{ url_for('gallery') }}">Gallery</a></li>
-                    <li><a href="{{ url_for('booking') }}">Book Now</a></li>
+
+                    <li>
+                        <a href="{{ url_for('index') }}">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('about') }}">About Us</a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('services') }}">Our Services</a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('search') }}">Find a Service</a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('gallery') }}">Gallery</a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('booking') }}">Request a Quote</a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('contact') }}">Contact Us</a>
+                    </li>
+
                 </ul>
 
             </div>
 
 
+            <!-- Services -->
             <div class="col-lg-3 col-md-4">
 
                 <h5>Our Services</h5>
 
                 <ul class="footer-links">
-                    <li>General Cleaning</li>
-                    <li>Deep Cleaning</li>
-                    <li>Fumigation</li>
-                    <li>Carpet Cleaning</li>
-                    <li>Car Cleaning</li>
+
+                    <li>
+                        <a href="{{ url_for('service_detail', slug='general-cleaning') }}">
+                            General Cleaning
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('service_detail', slug='deep-cleaning') }}">
+                            Deep Cleaning
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('service_detail', slug='carpet-upholstery-cleaning') }}">
+                            Carpet & Upholstery
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('service_detail', slug='fumigation-pest-control') }}">
+                            Fumigation & Pest Control
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('service_detail', slug='dry-cleaning-steaming') }}">
+                            Laundry & Garment Care
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('service_detail', slug='moving-services') }}">
+                            Moving Services
+                        </a>
+                    </li>
+
                 </ul>
 
             </div>
 
 
+            <!-- Contact -->
             <div class="col-lg-3 col-md-4">
 
                 <h5>Contact Us</h5>
@@ -182,30 +313,48 @@
                 <ul class="footer-contact">
 
                     <li>
+
                         <i class="fas fa-location-dot"></i>
-                        Meru, Kenya
+
+                        {{ company.location }}
+
                     </li>
 
+
                     <li>
+
                         <i class="fas fa-phone"></i>
+
                         <a href="tel:{{ company.phone }}">
                             {{ company.phone }}
                         </a>
+
                     </li>
 
+
                     <li>
+
                         <i class="fas fa-phone"></i>
+
                         <a href="tel:{{ company.phone_alt }}">
                             {{ company.phone_alt }}
                         </a>
+
                     </li>
 
+
                     <li>
+
                         <i class="fab fa-whatsapp"></i>
+
                         <a href="https://wa.me/{{ company.whatsapp }}"
-                           target="_blank" rel="noopener">
+                           target="_blank"
+                           rel="noopener">
+
                             Chat on WhatsApp
+
                         </a>
+
                     </li>
 
                 </ul>
@@ -215,15 +364,23 @@
         </div>
 
 
+        <!-- Footer Bottom -->
         <div class="footer-bottom">
 
             <p>
-                &copy; {{ 2027 }} Joymaster's Cleaning Company.
+
+                &copy; {{ current_year }}
+
+                Joymaster's Cleaning Company.
+
                 All rights reserved.
+
             </p>
 
             <p>
+
                 A Clean Space. A Better Place.
+
             </p>
 
         </div>
@@ -234,10 +391,14 @@
 
 
 <!-- Floating WhatsApp Button -->
-<a href="https://wa.me/{{ company.whatsapp }}?text=Hello%20Joymaster's%20Cleaning%20Company.%20I%20would%20like%20to%20enquire%20about%20your%20services."
+<a href="https://wa.me/{{ company.whatsapp }}?text=Hello%20Joymaster%27s%20Cleaning%20Company.%20I%20would%20like%20to%20enquire%20about%20your%20services."
+
    class="whatsapp-float"
+
    target="_blank"
+
    rel="noopener"
+
    aria-label="Chat with us on WhatsApp">
 
     <i class="fab fa-whatsapp"></i>
@@ -245,8 +406,10 @@
 </a>
 
 
+<!-- Bootstrap -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+<!-- Main JavaScript -->
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 
 {% block scripts %}{% endblock %}
